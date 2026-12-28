@@ -2,14 +2,14 @@
 
 Plain HTML, CSS and JavaScript. No build step required.
 
-- **Pages:** multi-page site matching the GRPR interim structure (Why, Services, Solutions, GRPR, Team, Insights, Contact).
+- **Pages:** multi-page site matching the GRPR interim structure (Why, Services, Team, Insights, Contact).
 - **To preview:** open `index.html` or serve the root.
 - **To deploy:** upload contents to the web root of grayreedadvisory.com.
 - **Shared styles/scripts:** `css/site.css` and `js/site.js`.
 
 ## Navigation
 
-Why Gray Reed Advisory · Services (Government Affairs, Public Relations, Risk & Compliance, Procurement) · Solutions (Crisis Command, GRIDS) · GRPR · Our Team · Insights · Contact Us.
+Why Gray Reed Advisory · Services (Risk & Compliance, Procurement, Government Relations, Public Relations; the last two link to grprpublicaffairs.com) · Our Team · Insights · Contact Us.
 
 ## Content still needed
 

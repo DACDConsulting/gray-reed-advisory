@@ -322,7 +322,7 @@ strong { font-family: var(--font-semi); font-weight: 600; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 52px 0 0; font-size: 14.5px; }
-.f-top { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; padding-bottom: 40px; }
+.f-top { display: grid; grid-template-columns: 1.8fr repeat(2, 1fr); gap: 40px; padding-bottom: 40px; }
 .f-brand img { height: 36px; width: auto; margin-bottom: 22px; }
 .f-brand p { color: var(--slate); max-width: 34ch; }
 .f-col h5 { font-family: var(--font-semi); font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); margin: 6px 0 18px; }
@@ -334,7 +334,7 @@ strong { font-family: var(--font-semi); font-weight: 600; }
 .f-bottom nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .f-bottom a:hover { color: var(--red); }
 .f-parent { display: flex; align-items: center; gap: 14px; }
-.f-parent img { height: 16px; width: auto; }
+.f-parent img { height: 26px; width: auto; }
 
 /* ---------- Reveal on scroll ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
@@ -682,7 +682,7 @@ section[id] { scroll-margin-top: 150px; }
 .nav > ul > li > a, .nav > ul > li > button, .nav-cta { white-space: nowrap; }
 
 /* ---------- Gray Reed Advisory: GRPR band + nav fit ---------- */
-.grpr-mark { display: inline-block; margin: 6px 0 22px; }
+.grpr-mark { display: block; width: fit-content; margin: 6px 0 22px; }
 .grpr-mark img { height: 56px; width: auto; }
 .grpr-band .points h4 a { color: var(--ink); }
 .grpr-band .points h4 a:hover { color: var(--red); }
@@ -693,3 +693,6 @@ section[id] { scroll-margin-top: 150px; }
   .nav-long { display: none; }
   .site-header .wrap { gap: 16px; }
 }
+
+/* Keep fact numbers (e.g. 160+) clear of their labels */
+.facts-row .k { flex-shrink: 0; min-width: max-content; }

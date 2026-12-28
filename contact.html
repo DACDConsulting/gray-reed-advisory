@@ -39,6 +39,8 @@
 <section class="section">
   <div class="wrap detail">
     <!-- HubSpot form for Gray Reed Advisory (cloned from GRPR). The form ID is in data-form.
+         data-send-as: HubSpot's Area of Interest has no Risk & Compliance or Procurement option yet, so those two are sent as "Other"
+         with the service named at the top of the message. Once HubSpot has both options, delete the two data-send-as attributes.
          The HubSpot form needs these fields: firstname, lastname, email, mobilephone, company, area_of_interest, how_can_we_help. -->
     <form class="form" id="contact-form" action="#" method="post" data-portal="243205128" data-form="24bd69bd-677e-404f-804d-5aa742008d62" data-region="na2">
       <div class="form-grid">
@@ -47,7 +49,7 @@
         <div class="field"><label for="em">Email</label><input id="em" type="email" name="email" autocomplete="email" required></div>
         <div class="field"><label for="ph">Phone</label><input id="ph" type="tel" name="mobilephone" autocomplete="tel" required></div>
         <div class="field"><label for="org">Organization</label><input id="org" name="company" autocomplete="organization" required></div>
-        <div class="field"><label for="int">Area of interest</label><select id="int" name="area_of_interest" required><option value="">Select…</option><option>Risk & Compliance</option><option>Procurement</option><option value="Government Affairs">Government Relations</option><option>Public Relations</option><option>Other</option></select></div>
+        <div class="field"><label for="int">Area of interest</label><select id="int" name="area_of_interest" required><option value="">Select…</option><option data-send-as="Other">Risk & Compliance</option><option data-send-as="Other">Procurement</option><option value="Government Affairs">Government Relations</option><option>Public Relations</option><option>Other</option></select></div>
         <div class="field full"><label for="msg">How can we help?</label><textarea id="msg" name="how_can_we_help" required></textarea></div>
       </div>
       <div class="form-foot"><small id="form-note" role="status">All fields are required. Please don’t include confidential information. Submitting this form does not create an attorney-client or advisory relationship.</small><button class="btn" type="submit">Send Message <span class="arrow"></span></button></div>

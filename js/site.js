@@ -120,6 +120,13 @@
     Array.prototype.forEach.call(form.elements, function (el) {
       if (el.name && !el.disabled) fields.push({ name: el.name, value: el.value });
     });
+    // Options HubSpot doesn't have yet: send the stand-in value and name the real choice in the message.
+    var picked = form.elements.area_of_interest.selectedOptions[0];
+    var sendAs = picked && picked.getAttribute('data-send-as');
+    if (sendAs) fields.forEach(function (f) {
+      if (f.name === 'area_of_interest') f.value = sendAs;
+      if (f.name === 'how_can_we_help') f.value = 'Area of interest: ' + picked.text + '\n\n' + f.value;
+    });
     var host = region === 'na1' ? 'https://api.hsforms.com' : 'https://api-' + region + '.hsforms.com';
     btn.disabled = true;
     note.textContent = 'Sending…';

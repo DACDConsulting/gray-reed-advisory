@@ -102,3 +102,37 @@
     });
   });
 })();
+
+/* Contact form: posts to HubSpot, same approach as the GRPR site. The form ID lives in data-form on contact.html. */
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  var note = document.getElementById('form-note');
+  var btn = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var portal = form.getAttribute('data-portal');
+    var guid = form.getAttribute('data-form');
+    var region = form.getAttribute('data-region') || 'na2';
+    if (!guid) { note.textContent = 'This form is not available yet. Your message was not sent.'; return; }
+    var fields = [];
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (el.name && !el.disabled) fields.push({ name: el.name, value: el.value });
+    });
+    var host = region === 'na1' ? 'https://api.hsforms.com' : 'https://api-' + region + '.hsforms.com';
+    btn.disabled = true;
+    note.textContent = 'Sending…';
+    fetch(host + '/submissions/v3/integration/submit/' + portal + '/' + guid, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: fields, context: { pageUri: location.href, pageName: document.title } })
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HubSpot returned ' + res.status);
+      form.reset();
+      note.textContent = 'Thank you. A member of the Gray Reed Advisory team will follow up.';
+    }).catch(function () {
+      note.textContent = 'We couldn’t send that just now. Please try again.';
+    }).then(function () { btn.disabled = false; });
+  });
+})();

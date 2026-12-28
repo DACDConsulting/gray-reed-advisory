@@ -38,28 +38,31 @@
 </section>
 <section class="section">
   <div class="wrap detail">
-    <!-- EDIT: point this form at your form handler (e.g., replace with the HubSpot embed code). -->
-    <form class="form" action="#" method="post" onsubmit="event.preventDefault(); this.querySelector('.form-foot small').textContent='Thank you — this demo form does not submit yet.';">
+    <!-- HubSpot form. EDIT: put the Gray Reed Advisory form ID in data-form. Until then the form shows "not available yet" and sends nothing.
+         The HubSpot form needs these fields: firstname, lastname, email, mobilephone, company, area_of_interest, how_can_we_help. -->
+    <form class="form" id="contact-form" action="#" method="post" data-portal="243205128" data-form="" data-region="na2">
       <div class="form-grid">
-        <div class="field"><label for="fn">First name</label><input id="fn" name="first_name" autocomplete="given-name" required></div>
-        <div class="field"><label for="ln">Last name</label><input id="ln" name="last_name" autocomplete="family-name" required></div>
+        <div class="field"><label for="fn">First name</label><input id="fn" name="firstname" autocomplete="given-name" required></div>
+        <div class="field"><label for="ln">Last name</label><input id="ln" name="lastname" autocomplete="family-name" required></div>
         <div class="field"><label for="em">Email</label><input id="em" type="email" name="email" autocomplete="email" required></div>
-        <div class="field"><label for="ph">Phone</label><input id="ph" type="tel" name="phone" autocomplete="tel"></div>
-        <div class="field"><label for="org">Organization</label><input id="org" name="organization" autocomplete="organization"></div>
-        <div class="field"><label for="int">Area of interest</label><select id="int" name="interest"><option value="">Select…</option><option>Risk & Compliance</option><option>Procurement</option><option>Government Relations</option><option>Public Relations</option><option>Other</option></select></div>
-        <div class="field full"><label for="msg">How can we help?</label><textarea id="msg" name="message"></textarea></div>
+        <div class="field"><label for="ph">Phone</label><input id="ph" type="tel" name="mobilephone" autocomplete="tel" required></div>
+        <div class="field"><label for="org">Organization</label><input id="org" name="company" autocomplete="organization" required></div>
+        <div class="field"><label for="int">Area of interest</label><select id="int" name="area_of_interest" required><option value="">Select…</option><option>Risk & Compliance</option><option>Procurement</option><option value="Government Affairs">Government Relations</option><option>Public Relations</option><option>Other</option></select></div>
+        <div class="field full"><label for="msg">How can we help?</label><textarea id="msg" name="how_can_we_help" required></textarea></div>
       </div>
-      <div class="form-foot"><small>Please don’t include confidential information. Submitting this form does not create an attorney-client or advisory relationship.</small><button class="btn" type="submit">Send Message <span class="arrow"></span></button></div>
+      <div class="form-foot"><small id="form-note" role="status">All fields are required. Please don’t include confidential information. Submitting this form does not create an attorney-client or advisory relationship.</small><button class="btn" type="submit">Send Message <span class="arrow"></span></button></div>
     </form>
     <aside class="aside">
       <div class="card"><h4>Offices</h4>
         <div class="offices" style="border-top:0">
           <div class="office" style="padding-top:0"><b>Dallas</b><span>1845 Woodall Rodgers Fwy, Suite 1300</span><span>Dallas, TX 75201</span></div>
           <div class="office"><b>Houston</b><span>1300 Post Oak Blvd, Suite 2000</span><span>Houston, TX 77056</span></div>
-          <div class="office"><b>Austin</b><span>Austin, TX</span></div>
+          <div class="office"><b>Austin</b><span>1005 Congress Ave, Suite 405</span><span>Austin, TX 78701</span></div>
           <div class="office" style="border-bottom:0"><b>Waco</b><span>900 Washington Ave, Suite 800</span><span>Waco, TX 76701</span></div>
         </div>
       </div>
+      <!-- EDIT: placeholder. Replace with the real address (and link it) once the mailbox exists. -->
+      <div class="card"><h4>General inquiries</h4><p style="margin:0;font-size:15px">[info@grayreedadvisory.com]</p></div>
     </aside>
   </div>
 </section>

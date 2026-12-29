@@ -696,3 +696,7 @@ section[id] { scroll-margin-top: 150px; }
 
 /* Keep fact numbers (e.g. 160+) clear of their labels */
 .facts-row .k { flex-shrink: 0; min-width: max-content; }
+
+/* Sidebar contact photos stay the same size in every row */
+.mini .av { align-self: center; flex-shrink: 0; }
+.mini .av img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
